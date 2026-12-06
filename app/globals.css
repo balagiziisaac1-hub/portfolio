@@ -1,26 +1,215 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-brand: #fdb515;
+  --color-brand-600: #e9a30a;
+  --color-brand-50: #fff6dc;
+  --color-ink: #111111;
+  --color-ink-soft: #2a2a2a;
+  --color-paper: #e6e6e6;
+  --color-paper-soft: #f1f1f1;
+  --color-muted: #474747;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #0e7a3f;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-fade-in: fade-in 0.35s var(--ease-out-expo) both;
+  --animate-zoom-in: zoom-in 0.45s var(--ease-out-expo) both;
+  --animate-slide-from-right: slide-from-right 0.4s var(--ease-out-expo) both;
+  --animate-slide-from-left: slide-from-left 0.4s var(--ease-out-expo) both;
+  --animate-wa-pulse: wa-pulse 2.8s ease-out 2s 3;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes zoom-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+  @keyframes slide-from-right {
+    from {
+      opacity: 0;
+      transform: translateX(6%);
+    }
+  }
+  @keyframes slide-from-left {
+    from {
+      opacity: 0;
+      transform: translateX(-6%);
+    }
+  }
+  @keyframes wa-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 16px rgb(37 211 102 / 0);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    /* Keeps anchored sections clear of the mobile sticky header. */
+    scroll-padding-top: 4.5rem;
+  }
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 0;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-brand);
+  }
+
+  dialog::backdrop {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* Boxed section title with dashed frame, as in the reference template. */
+  .section-title {
+    position: relative;
+    display: block;
+    border: 1px dashed rgb(17 17 17 / 0.35);
+    padding: 0.6em 1em 0.5em;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: var(--color-ink);
+    background: rgb(255 255 255 / 0.25);
+  }
+
+  /* Yellow highlighter bar behind text (keeps text high-contrast). */
+  .marker {
+    background-image: linear-gradient(
+      transparent 58%,
+      var(--color-brand) 58%,
+      var(--color-brand) 92%,
+      transparent 92%
+    );
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .masonry {
+    column-gap: 0.75rem;
+    columns: 2;
+  }
+  @media (min-width: 40rem) {
+    .masonry {
+      column-gap: 1rem;
+    }
+  }
+  @media (min-width: 80rem) {
+    .masonry {
+      columns: 3;
+      column-gap: 1.25rem;
+    }
+  }
+  .masonry > * {
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+  }
+  @media (min-width: 40rem) {
+    .masonry > * {
+      margin-bottom: 1rem;
+    }
+  }
+  @media (min-width: 80rem) {
+    .masonry > * {
+      margin-bottom: 1.25rem;
+    }
+  }
+}
+
+/* Scroll-driven reveal: zero JavaScript, progressive enhancement only. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -260;
+  }
+}
+
+/* Horizontal section padding; on desktop the right side leaves room for the icon pill. */
+.section-px {
+  padding-inline: 1.25rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (min-width: 64rem) {
+    padding-left: 3rem;
+    padding-right: 5.5rem;
+  }
+  @media (min-width: 80rem) {
+    padding-left: 4rem;
+    padding-right: 7rem;
+  }
 }
