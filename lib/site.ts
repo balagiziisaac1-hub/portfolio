@@ -23,7 +23,7 @@ export const site = {
   },
 
   /** Adresse e-mail publique affichée dans la section Contact. Laisser vide pour la masquer. */
-  email: "",
+  email: "balagiziisaac1@gmail.com",
 
   /** Liens vers vos profils. Laisser vide pour masquer un réseau. */
   socials: {
