@@ -23,7 +23,7 @@ export function Hero({ t }: { t: Dictionary }) {
           loading="eager"
           fetchPriority="high"
           placeholder="blur"
-          className="object-cover object-[50%_18%] grayscale-[0.85] contrast-[1.05]"
+          className="object-cover object-[50%_15%]"
         />
         <div
           aria-hidden

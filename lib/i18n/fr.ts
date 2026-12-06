@@ -45,7 +45,7 @@ const fr = {
     ctaPrimary: "EN SAVOIR PLUS",
     ctaSecondary: "ME CONTACTER",
     photoAlt:
-      "Isaac Balagizi en chemise blanche à épaulettes avec un badge professionnel, debout dans un hall",
+      "Portrait en noir et blanc d'Isaac Balagizi, bras croisés, en chemise blanche à épaulettes, avec un badge « Flight Dispatcher » au cou",
     scroll: "Défiler",
   },
 

@@ -9,8 +9,9 @@ import { site } from "./site";
 export const ogSize = { width: 1200, height: 630 };
 
 // Read once at module scope (does not depend on the request).
-const photoData = await readFile(join(process.cwd(), "public/images/ma photo 1.jpeg"), "base64");
-const photoSrc = `data:image/jpeg;base64,${photoData}`;
+// Same photo as the hero (lib/gallery.ts → heroPhoto).
+const photoData = await readFile(join(process.cwd(), "public/images/IMG01.png"), "base64");
+const photoSrc = `data:image/png;base64,${photoData}`;
 
 /** Social sharing card in the portfolio's visual language (white / yellow / black). */
 export function renderOgImage(locale: Locale) {

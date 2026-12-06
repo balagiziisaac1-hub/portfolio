@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 
+import heroPortrait from "@/public/images/IMG01.png";
 import portraitStanding from "@/public/images/ma photo 1.jpeg";
 import portraitBadge from "@/public/images/ma photo.jpeg";
 import cockpitThumbsUp from "@/public/images/ma photo 01.jpeg";
@@ -168,8 +169,11 @@ export const photos: Photo[] = [
   },
 ];
 
-/** Photo utilisée dans la section d'accueil et pour le partage social. */
-export const heroPhoto = portraitStanding;
+/**
+ * Photo principale : section d'accueil, données structurées (Person.image)
+ * et image de partage social (voir lib/og.tsx). Elle ne fait pas partie de l'album.
+ */
+export const heroPhoto = heroPortrait;
 /** Photo utilisée dans la barre latérale (cadrage buste). */
 export const sidebarPhoto = portraitBadge;
 export const sidebarPhotoCropBottom = 8;

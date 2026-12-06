@@ -47,7 +47,7 @@ const en: Dictionary = {
     ctaPrimary: "MORE ABOUT ME",
     ctaSecondary: "CONTACT ME",
     photoAlt:
-      "Isaac Balagizi in a white shirt with epaulettes and a professional badge, standing in a hallway",
+      "Black-and-white portrait of Isaac Balagizi, arms crossed, in a white shirt with epaulettes and a “Flight Dispatcher” badge around his neck",
     scroll: "Scroll",
   },
 
